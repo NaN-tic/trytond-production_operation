@@ -262,6 +262,18 @@ class OperationTracking(ModelSQL, ModelView):
         if self.operation and getattr(self.operation, 'work_center', None):
             return self.operation.work_center.uom.id
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        if self.operation:
+            parts.append(self.operation.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('operation.rec_name', *clause[1:])]
+
 
 class Production(metaclass=PoolMeta):
     __name__ = 'production'
