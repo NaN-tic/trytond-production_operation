@@ -358,3 +358,11 @@ msgstr "Centro de trabajo"
 msgctxt "view:production:"
 msgid "Operations"
 msgstr "Operaciones"
+
+msgctxt "model:production.operation,string:"
+msgid "Production Operation"
+msgstr "Operación"
+
+msgctxt "model:production.operation.tracking,string:"
+msgid "Production Operation Tracking"
+msgstr "Registro de operación"
